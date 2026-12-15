@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#168A4C">
+<title>Create your account | MyLigi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --forest:#168A4C; --leaf:#0F6F3E; --mint:#E4F3E8; --paper:#F3F8F4;
+  --gold:#F5B82E; --ink:#0F2A1C; --muted:#4D6657; --line:#D3E5D9; --err:#B3261E; --glow:34,197,94;
+  --head:"Bricolage Grotesque","Trebuchet MS",sans-serif;
+  --body:"DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{min-height:100%}
+body{font-family:var(--body);color:var(--ink);background:var(--forest);line-height:1.5;font-size:15px;
+  display:flex;flex-direction:column;min-height:100dvh;-webkit-text-size-adjust:100%}
+a{color:var(--leaf);font-weight:700}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:8px}
+
+.top{padding:calc(12px + env(safe-area-inset-top)) 18px 0;max-width:480px;width:100%;margin:0 auto;
+  display:flex;align-items:center;justify-content:space-between}
+.brand{font-family:var(--head);font-weight:800;font-size:1.1rem;color:#fff;text-decoration:none;display:flex;align-items:center;gap:8px}
+.brand i{width:22px;height:22px;border-radius:50%;background:var(--gold);box-shadow:inset 0 0 0 4px #fff,0 0 14px rgba(255,255,255,.6)}
+.top .back{color:#fff;font-weight:500;text-decoration:none;font-size:.9rem}
+.intro{max-width:480px;width:100%;margin:0 auto;padding:14px 18px 50px;color:#fff}
+.intro h1{font-family:var(--head);font-weight:800;font-size:clamp(1.4rem,5.5vw,1.8rem);line-height:1.12;letter-spacing:-.02em}
+.intro p{margin-top:6px;color:#fff;max-width:26em;font-size:.92rem}
+
+.sheet{flex:1;background:var(--paper);border-radius:22px 22px 0 0;margin-top:-30px;position:relative}
+.panel{max-width:480px;margin:0 auto;padding:20px 18px calc(28px + env(safe-area-inset-bottom))}
+
+.step{display:none}
+.step.show{display:block;animation:in .3s ease-out}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+h2{font-family:var(--head);font-weight:800;font-size:1.2rem;color:var(--ink);line-height:1.2;letter-spacing:-.01em}
+.sub{margin:4px 0 16px;color:var(--muted);font-size:.92rem}
+
+label{display:block;font-weight:700;font-size:.9rem;margin-bottom:6px;color:var(--ink)}
+label .req{color:var(--err);margin-left:2px}
+.field{margin-bottom:12px}
+.input{display:flex;align-items:center;background:#fff;border:2px solid var(--line);border-radius:12px;transition:border-color .15s,box-shadow .15s;overflow:hidden}
+.input:focus-within{border-color:var(--forest);box-shadow:0 0 0 4px rgba(var(--glow),.25)}
+.input.bad{border-color:var(--err)}
+.input .pre{padding:0 12px;height:46px;display:flex;align-items:center;background:var(--mint);font-weight:700;color:var(--ink);border-right:2px solid var(--line)}
+.input input{flex:1;min-width:0;border:0;outline:0;background:transparent;height:46px;padding:0 12px;font:inherit;font-size:1rem;color:var(--ink)}
+.input input::placeholder{color:#93A79C}
+.hint{margin-top:5px;font-size:.8rem;color:var(--muted)}
+.error{margin-top:4px;font-size:.84rem;color:var(--err);font-weight:500}
+
+.btn{width:100%;min-height:48px;border:0;border-radius:999px;background:var(--forest);color:#fff;font:inherit;font-weight:700;font-size:.98rem;
+  cursor:pointer;transition:background .15s,transform .1s,box-shadow .15s;box-shadow:0 6px 22px rgba(var(--glow),.4)}
+.btn:hover{background:var(--leaf);box-shadow:0 8px 30px rgba(var(--glow),.55)}
+.btn:active{transform:scale(.985)}
+.btn[disabled]{opacity:.55;cursor:default}
+
+.done-wrap{text-align:center;padding-top:8px}
+.big{width:68px;height:68px;margin:0 auto 14px;border-radius:50%;background:var(--forest);display:flex;align-items:center;justify-content:center;
+  box-shadow:0 0 0 7px var(--mint),0 0 40px rgba(var(--glow),.6);animation:pop .45s cubic-bezier(.2,1.4,.4,1)}
+.big svg{width:32px;height:32px}
+@keyframes pop{from{transform:scale(.4);opacity:0}to{transform:none;opacity:1}}
+.done-wrap .sub{margin-bottom:26px}
+
+.foot{margin-top:16px;text-align:center;color:var(--muted);font-size:.88rem}
+
+@media(min-width:700px){
+  .sheet{border-radius:28px;margin:-44px auto 40px;max-width:480px;width:100%;box-shadow:0 20px 60px rgba(0,0,0,.2),0 0 80px rgba(var(--glow),.35)}
+  .panel{padding-bottom:36px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+.eye{border:0;background:none;font:inherit;font-weight:700;font-size:.85rem;color:var(--leaf);padding:0 14px;height:46px;cursor:pointer}
+.check{display:flex;gap:12px;align-items:flex-start;font-size:.85rem;color:var(--muted);margin:14px 0 8px}
+.check input{width:20px;height:20px;flex:none;accent-color:var(--forest);margin-top:1px}
+</style>
+</head>
+<body>
+
+<div class="top">
+  <a class="brand" href="index.html"><i></i>MyLigi</a>
+  <a class="back" href="index.html">Back</a>
+</div>
+<div class="intro">
+  <h1>Start your league.</h1>
+  <p>Create your account with your phone number. It takes about a minute.</p>
+</div>
+
+<main class="sheet">
+  <div class="panel">
+    <section class="step show" id="s1">
+      <h2>Tell us who you are</h2>
+      <p class="sub">Other players will see your name. All fields are required.</p>
+      <div class="field">
+        <label for="name">Your name<span class="req" aria-hidden="true">*</span></label>
+        <div class="input" id="nameBox"><input id="name" type="text" autocomplete="name" placeholder="e.g. Kamau Otieno" maxlength="60" required aria-required="true"></div>
+        <p class="error" id="nameErr" role="alert"></p>
+      </div>
+      <div class="field">
+        <label for="phone">Phone number<span class="req" aria-hidden="true">*</span></label>
+        <div class="input" id="phoneBox">
+          <span class="pre">+254</span>
+          <input id="phone" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="712 345 678" maxlength="13" required aria-required="true">
+        </div>
+        <p class="error" id="phoneErr" role="alert"></p>
+      </div>
+      <div class="field">
+        <label for="pw">Password<span class="req" aria-hidden="true">*</span></label>
+        <div class="input" id="pwBox">
+          <input id="pw" type="password" inputmode="numeric" pattern="[0-9]*" autocomplete="new-password" placeholder="4 digits" required aria-required="true" minlength="4" maxlength="4">
+          <button class="eye" id="eye" type="button" aria-label="Show or hide password">Show</button>
+        </div>
+        <p class="hint">Exactly 4 digits.</p><p class="error" id="pwErr" role="alert"></p>
+      </div>
+      <label class="check"><input type="checkbox" id="agree" required aria-required="true"><span>I agree to the <a href="terms.html">Terms</a> and <a href="privacy.html">Privacy Policy</a>.</span></label>
+      <p class="error" id="agreeErr" role="alert"></p>
+      <button class="btn" id="go" type="button">Create account</button>
+      <p class="foot">Already have an account? <a href="login.html">Log in</a></p>
+    </section>
+    <section class="step" id="s3">
+      <div class="done-wrap">
+        <div class="big"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+        <h2 id="welcome">You are in</h2>
+        <p class="sub">Your account is ready. Next, create your first league and add your players.</p>
+        <a class="btn" style="display:flex;align-items:center;justify-content:center;text-decoration:none;color:#fff" href="create-league.html">Create a league</a>
+        <p class="foot"><a href="dashboard.html">Go to my dashboard</a></p>
+      </div>
+    </section>
+  </div>
+</main>
+<script>
+(function(){
+  /* DEMO = true: works with no backend. Accounts are remembered in this browser only,
+     so the same phone number cannot register twice here.
+     When the backend is ready, set DEMO = false. The server must also reject duplicates
+     (UNIQUE index on phone, return HTTP 409 with {"message":"..."}). */
+  var DEMO = true, API = "/api/auth/register", STORE = "myligi_registered_phones";
+
+  var $ = function(id){return document.getElementById(id)};
+  function clean(v){var d=v.replace(/\D/g,"");if(d.indexOf("254")===0)d=d.slice(3);else if(d.charAt(0)==="0")d=d.slice(1);return d}
+  function pretty(d){return d.replace(/(\d{3})(\d{3})(\d{0,3})/,function(m,a,b,c){return (a+" "+b+" "+c).trim()})}
+  function post(url,body){return fetch(url,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)})
+    .then(function(r){return r.json().then(function(j){if(!r.ok){var e=new Error(j.message||"Something went wrong");e.status=r.status;throw e}return j})})}
+
+  function getPhones(){try{return JSON.parse(localStorage.getItem(STORE)||"[]")}catch(e){return []}}
+  function savePhone(p){try{var a=getPhones();if(a.indexOf(p)<0){a.push(p);localStorage.setItem(STORE,JSON.stringify(a))}}catch(e){}}
+  function saveUser(phone,name,pw){
+    try{
+      var u=JSON.parse(localStorage.getItem("myligi_users")||"{}");
+      u[phone]={name:name,phone:phone,pw:pw,created:new Date().toISOString()};
+      localStorage.setItem("myligi_users",JSON.stringify(u));
+      localStorage.setItem("myligi_session",phone);
+    }catch(e){}
+  }
+  function dupMsg(){
+    $("phoneBox").classList.add("bad");
+    $("phoneErr").innerHTML='This phone number is already registered. <a href="login.html">Log in instead</a>.';
+  }
+
+  $("phone").addEventListener("input",function(){this.value=pretty(clean(this.value).slice(0,9));$("phoneBox").classList.remove("bad");$("phoneErr").textContent=""});
+  $("eye").addEventListener("click",function(){var p=$("pw"),show=p.type==="password";p.type=show?"text":"password";this.textContent=show?"Hide":"Show"});
+  $("pw").addEventListener("input",function(){this.value=this.value.replace(/\D/g,"").slice(0,4);$("pwBox").classList.remove("bad");$("pwErr").textContent=""});
+  ["name","phone","pw"].forEach(function(id){$(id).addEventListener("keydown",function(e){if(e.key==="Enter")$("go").click()})});
+  $("name").addEventListener("input",function(){$("nameBox").classList.remove("bad");$("nameErr").textContent=""});
+  $("agree").addEventListener("change",function(){$("agreeErr").textContent=""});
+
+  $("go").addEventListener("click",function(){
+    var name=$("name").value.trim().replace(/\s+/g," "), d=clean($("phone").value), pw=$("pw").value, ok=true;
+    $("agreeErr").textContent="";$("nameErr").textContent="";$("phoneErr").textContent="";$("pwErr").textContent="";
+    ["nameBox","phoneBox","pwBox"].forEach(function(id){$(id).classList.remove("bad")});
+
+    if(!name){$("nameBox").classList.add("bad");$("nameErr").textContent="Your name is required.";ok=false}
+    else if(name.length<2){$("nameBox").classList.add("bad");$("nameErr").textContent="Enter your name so other players know who you are.";ok=false}
+
+    if(!d){$("phoneBox").classList.add("bad");$("phoneErr").textContent="Your phone number is required.";ok=false}
+    else if(!/^[17]\d{8}$/.test(d)){$("phoneBox").classList.add("bad");$("phoneErr").textContent="Enter a valid Kenyan number, like 0712 345 678.";ok=false}
+    else if(DEMO&&getPhones().indexOf("254"+d)>-1){dupMsg();ok=false}
+
+    if(!pw){$("pwBox").classList.add("bad");$("pwErr").textContent="A password is required.";ok=false}
+    else if(!/^\d{4}$/.test(pw)){$("pwBox").classList.add("bad");$("pwErr").textContent="Use exactly 4 digits.";ok=false}
+
+    if(!$("agree").checked){$("agreeErr").textContent="Tick the box to accept the Terms and Privacy Policy.";ok=false}
+    if(!ok){
+      var first=document.querySelector(".input.bad input");if(first)first.focus();
+      return;
+    }
+
+    var btn=this;btn.disabled=true;btn.textContent="Creating...";
+    (DEMO?Promise.resolve():post(API,{name:name,phone:"254"+d,password:pw})).then(function(){
+      if(DEMO){savePhone("254"+d);saveUser("254"+d,name,pw)}
+      $("welcome").textContent="Welcome, "+name.split(" ")[0];
+      $("s1").classList.remove("show");$("s3").classList.add("show");window.scrollTo({top:0,behavior:"smooth"});
+    }).catch(function(e){
+      if(e.status===409){dupMsg()}
+      else{$("phoneErr").textContent=e.message;$("phoneBox").classList.add("bad")}
+    }).then(function(){btn.disabled=false;btn.textContent="Create account"});
+  });
+})();
+</script>
+</body>
+</html>
