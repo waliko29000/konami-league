@@ -58,12 +58,24 @@ label .req{color:var(--err);margin-left:2px}
 .btn:active{transform:scale(.985)}
 .btn[disabled]{opacity:.55;cursor:default}
 
-.done-wrap{text-align:center;padding-top:8px}
+/* success + loading */
+.done-wrap{text-align:center;padding:8px 0 12px}
 .big{width:68px;height:68px;margin:0 auto 14px;border-radius:50%;background:var(--forest);display:flex;align-items:center;justify-content:center;
   box-shadow:0 0 0 7px var(--mint),0 0 40px rgba(var(--glow),.6);animation:pop .45s cubic-bezier(.2,1.4,.4,1)}
 .big svg{width:32px;height:32px}
 @keyframes pop{from{transform:scale(.4);opacity:0}to{transform:none;opacity:1}}
-.done-wrap .sub{margin-bottom:26px}
+.done-wrap .sub{margin-bottom:6px}
+
+.spinner{width:64px;height:64px;margin:22px auto 18px;border-radius:50%;
+  border:6px solid var(--mint);border-top-color:var(--forest);border-right-color:var(--gold);
+  box-shadow:0 0 24px rgba(var(--glow),.35);animation:spin .9s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.loadmsg{color:var(--muted);font-weight:500;font-size:.92rem}
+.dots{display:inline-flex;gap:3px;margin-left:3px}
+.dots i{width:5px;height:5px;border-radius:50%;background:var(--forest);animation:blink 1.2s infinite both}
+.dots i:nth-child(2){animation-delay:.2s}
+.dots i:nth-child(3){animation-delay:.4s}
+@keyframes blink{0%,80%,100%{opacity:.2;transform:scale(.8)}40%{opacity:1;transform:scale(1.2)}}
 
 .foot{margin-top:16px;text-align:center;color:var(--muted);font-size:.88rem}
 
@@ -71,7 +83,7 @@ label .req{color:var(--err);margin-left:2px}
   .sheet{border-radius:28px;margin:-44px auto 40px;max-width:480px;width:100%;box-shadow:0 20px 60px rgba(0,0,0,.2),0 0 80px rgba(var(--glow),.35)}
   .panel{padding-bottom:36px}
 }
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.bar i{width:100%}}
 
 .eye{border:0;background:none;font:inherit;font-weight:700;font-size:.85rem;color:var(--leaf);padding:0 14px;height:46px;cursor:pointer}
 .check{display:flex;gap:12px;align-items:flex-start;font-size:.85rem;color:var(--muted);margin:14px 0 8px}
@@ -120,13 +132,14 @@ label .req{color:var(--err);margin-left:2px}
       <button class="btn" id="go" type="button">Create account</button>
       <p class="foot">Already have an account? <a href="login.html">Log in</a></p>
     </section>
-    <section class="step" id="s3">
+
+    <section class="step" id="s3" aria-live="polite">
       <div class="done-wrap">
         <div class="big"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
         <h2 id="welcome">You are in</h2>
-        <p class="sub">Your account is ready. Next, create your first league and add your players.</p>
-        <a class="btn" style="display:flex;align-items:center;justify-content:center;text-decoration:none;color:#fff" href="create-league.html">Create a league</a>
-        <p class="foot"><a href="dashboard.html">Go to my dashboard</a></p>
+        <p class="sub">Your account is ready.</p>
+        <div class="spinner" role="progressbar" aria-label="Loading your dashboard"></div>
+        <p class="loadmsg">Loading your dashboard<span class="dots" aria-hidden="true"><i></i><i></i><i></i></span></p>
       </div>
     </section>
   </div>
@@ -193,10 +206,12 @@ label .req{color:var(--err);margin-left:2px}
       if(DEMO){savePhone("254"+d);saveUser("254"+d,name,pw)}
       $("welcome").textContent="Welcome, "+name.split(" ")[0];
       $("s1").classList.remove("show");$("s3").classList.add("show");window.scrollTo({top:0,behavior:"smooth"});
+      setTimeout(function(){location.replace("dashboard.html")},2500);
     }).catch(function(e){
       if(e.status===409){dupMsg()}
       else{$("phoneErr").textContent=e.message;$("phoneBox").classList.add("bad")}
-    }).then(function(){btn.disabled=false;btn.textContent="Create account"});
+      btn.disabled=false;btn.textContent="Create account";
+    });
   });
 })();
 </script>
