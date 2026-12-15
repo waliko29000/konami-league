@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#168A4C">
+<title>Log in | MyLigi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --forest:#168A4C; --leaf:#0F6F3E; --mint:#E4F3E8; --paper:#F3F8F4;
+  --gold:#F5B82E; --ink:#0F2A1C; --muted:#4D6657; --line:#D3E5D9; --err:#B3261E; --glow:34,197,94;
+  --head:"Bricolage Grotesque","Trebuchet MS",sans-serif;
+  --body:"DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{min-height:100%}
+body{font-family:var(--body);color:var(--ink);background:var(--forest);line-height:1.5;font-size:15px;
+  display:flex;flex-direction:column;min-height:100dvh;-webkit-text-size-adjust:100%}
+a{color:var(--leaf);font-weight:700}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:8px}
+
+.top{padding:calc(12px + env(safe-area-inset-top)) 18px 0;max-width:480px;width:100%;margin:0 auto;
+  display:flex;align-items:center;justify-content:space-between}
+.brand{font-family:var(--head);font-weight:800;font-size:1.1rem;color:#fff;text-decoration:none;display:flex;align-items:center;gap:8px}
+.brand i{width:22px;height:22px;border-radius:50%;background:var(--gold);box-shadow:inset 0 0 0 4px #fff,0 0 14px rgba(255,255,255,.6)}
+.top .back{color:#fff;font-weight:500;text-decoration:none;font-size:.9rem}
+.intro{max-width:480px;width:100%;margin:0 auto;padding:14px 18px 50px;color:#fff}
+.intro h1{font-family:var(--head);font-weight:800;font-size:clamp(1.4rem,5.5vw,1.8rem);line-height:1.12;letter-spacing:-.02em}
+.intro p{margin-top:6px;max-width:26em;font-size:.92rem}
+
+.sheet{flex:1;background:var(--paper);border-radius:22px 22px 0 0;margin-top:-30px;position:relative}
+.panel{max-width:480px;margin:0 auto;padding:20px 18px calc(28px + env(safe-area-inset-bottom))}
+h2{font-family:var(--head);font-weight:800;font-size:1.2rem;color:var(--ink);line-height:1.2;letter-spacing:-.01em}
+.sub{margin:4px 0 16px;color:var(--muted);font-size:.92rem}
+
+label{display:block;font-weight:700;font-size:.9rem;margin-bottom:6px;color:var(--ink)}
+.field{margin-bottom:12px}
+.input{display:flex;align-items:center;background:#fff;border:2px solid var(--line);border-radius:12px;transition:border-color .15s,box-shadow .15s;overflow:hidden}
+.input:focus-within{border-color:var(--forest);box-shadow:0 0 0 4px rgba(var(--glow),.25)}
+.input.bad{border-color:var(--err)}
+.input .pre{padding:0 12px;height:46px;display:flex;align-items:center;background:var(--mint);font-weight:700;color:var(--ink);border-right:2px solid var(--line)}
+.input input{flex:1;min-width:0;border:0;outline:0;background:transparent;height:46px;padding:0 12px;font:inherit;font-size:1rem;color:var(--ink)}
+.input input::placeholder{color:#93A79C}
+.error{margin-top:4px;font-size:.84rem;color:var(--err);font-weight:500}
+.eye{border:0;background:none;font:inherit;font-weight:700;font-size:.85rem;color:var(--leaf);padding:0 14px;height:46px;cursor:pointer}
+
+.btn{width:100%;min-height:48px;margin-top:8px;border:0;border-radius:999px;background:var(--forest);color:#fff;font:inherit;font-weight:700;font-size:.98rem;
+  cursor:pointer;transition:background .15s,transform .1s,box-shadow .15s;box-shadow:0 6px 22px rgba(var(--glow),.4)}
+.btn:hover{background:var(--leaf);box-shadow:0 8px 30px rgba(var(--glow),.55)}
+.btn:active{transform:scale(.985)}
+.btn[disabled]{opacity:.55;cursor:default}
+.formerr{margin-top:10px;text-align:center}
+.foot{margin-top:16px;text-align:center;color:var(--muted);font-size:.88rem}
+
+@media(min-width:700px){
+  .sheet{border-radius:28px;margin:-44px auto 40px;max-width:480px;width:100%;box-shadow:0 20px 60px rgba(0,0,0,.2),0 0 80px rgba(var(--glow),.35)}
+  .panel{padding-bottom:36px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<div class="top">
+  <a class="brand" href="index.html"><i></i>MyLigi</a>
+  <a class="back" href="index.html">Back</a>
+</div>
+<div class="intro">
+  <h1>Welcome back.</h1>
+  <p>Log in with your phone number to see your leagues.</p>
+</div>
+
+<main class="sheet">
+  <div class="panel">
+    <h2>Log in</h2>
+    <p class="sub">Enter the phone number and 4-digit password you registered with.</p>
+    <div class="field">
+      <label for="phone">Phone number</label>
+      <div class="input" id="phoneBox">
+        <span class="pre">+254</span>
+        <input id="phone" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="712 345 678" maxlength="13" required>
+      </div>
+      <p class="error" id="phoneErr" role="alert"></p>
+    </div>
+    <div class="field">
+      <label for="pw">Password</label>
+      <div class="input" id="pwBox">
+        <input id="pw" type="password" inputmode="numeric" pattern="[0-9]*" autocomplete="current-password" placeholder="4 digits" maxlength="4" required>
+        <button class="eye" id="eye" type="button" aria-label="Show or hide password">Show</button>
+      </div>
+      <p class="error" id="pwErr" role="alert"></p>
+    </div>
+    <button class="btn" id="go" type="button">Log in</button>
+    <p class="error formerr" id="formErr" role="alert"></p>
+    <p class="foot">New here? <a href="register.html">Create an account</a></p>
+  </div>
+</main>
+
+<script>
+(function(){
+  /* DEMO = true: checks accounts saved by register.html in this browser only.
+     When the backend is ready, set DEMO = false. The server should return HTTP 401
+     with {"message":"..."} for a wrong phone or password, and limit login attempts. */
+  var DEMO = true, API = "/api/auth/login";
+
+  var $ = function(id){return document.getElementById(id)};
+  function clean(v){var d=v.replace(/\D/g,"");if(d.indexOf("254")===0)d=d.slice(3);else if(d.charAt(0)==="0")d=d.slice(1);return d}
+  function pretty(d){return d.replace(/(\d{3})(\d{3})(\d{0,3})/,function(m,a,b,c){return (a+" "+b+" "+c).trim()})}
+  function post(url,body){return fetch(url,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)})
+    .then(function(r){return r.json().then(function(j){if(!r.ok){var e=new Error(j.message||"Something went wrong");e.status=r.status;throw e}return j})})}
+  function users(){try{return JSON.parse(localStorage.getItem("myligi_users")||"{}")}catch(e){return {}}}
+
+  var fails=0, lockUntil=0;
+
+  $("phone").addEventListener("input",function(){this.value=pretty(clean(this.value).slice(0,9));$("phoneBox").classList.remove("bad");$("phoneErr").textContent="";$("formErr").textContent=""});
+  $("pw").addEventListener("input",function(){this.value=this.value.replace(/\D/g,"").slice(0,4);$("pwBox").classList.remove("bad");$("pwErr").textContent="";$("formErr").textContent=""});
+  $("eye").addEventListener("click",function(){var p=$("pw"),s=p.type==="password";p.type=s?"text":"password";this.textContent=s?"Hide":"Show"});
+  ["phone","pw"].forEach(function(id){$(id).addEventListener("keydown",function(e){if(e.key==="Enter")$("go").click()})});
+
+  $("go").addEventListener("click",function(){
+    var d=clean($("phone").value), pw=$("pw").value, ok=true, btn=this;
+    $("phoneErr").textContent="";$("pwErr").textContent="";$("formErr").textContent="";
+    $("phoneBox").classList.remove("bad");$("pwBox").classList.remove("bad");
+
+    if(Date.now()<lockUntil){$("formErr").textContent="Too many attempts. Wait "+Math.ceil((lockUntil-Date.now())/1000)+" seconds and try again.";return}
+    if(!d){$("phoneBox").classList.add("bad");$("phoneErr").textContent="Enter your phone number.";ok=false}
+    else if(!/^[17]\d{8}$/.test(d)){$("phoneBox").classList.add("bad");$("phoneErr").textContent="Enter a valid Kenyan number, like 0712 345 678.";ok=false}
+    if(!pw){$("pwBox").classList.add("bad");$("pwErr").textContent="Enter your password.";ok=false}
+    else if(!/^\d{4}$/.test(pw)){$("pwBox").classList.add("bad");$("pwErr").textContent="Your password is 4 digits.";ok=false}
+    if(!ok){var f=document.querySelector(".input.bad input");if(f)f.focus();return}
+
+    btn.disabled=true;btn.textContent="Logging in...";
+    var phone="254"+d;
+    (DEMO
+      ? new Promise(function(res,rej){
+          var u=users()[phone];
+          if(!u||u.pw!==pw){var e=new Error("Wrong phone number or password.");e.status=401;return rej(e)}
+          try{localStorage.setItem("myligi_session",phone)}catch(x){}
+          res(u);
+        })
+      : post(API,{phone:phone,password:pw})
+    ).then(function(){
+      location.href="dashboard.html";
+    }).catch(function(e){
+      fails++;
+      if(fails>=5){lockUntil=Date.now()+30000;fails=0;$("formErr").textContent="Too many attempts. Wait 30 seconds and try again."}
+      else $("formErr").textContent=e.message;
+      btn.disabled=false;btn.textContent="Log in";
+    });
+  });
+})();
+</script>
+</body>
+</html>
