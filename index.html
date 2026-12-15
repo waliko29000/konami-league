@@ -1,303 +1,292 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Konami League Manager ⚽</title>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MyLigi: run your eFootball league like a pro</title>
+<meta name="description" content="Create an eFootball league, add players and teams, enter scores and watch the table, fixtures and top scorers update automatically.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-*{box-sizing:border-box;}
-body{font-family:"Segoe UI",Arial,sans-serif;background:#f2f4f8;color:#222;margin:0;padding:10px;}
-h3{text-align:center;color:#111;margin-bottom:10px;}
-section{background:#fff;border-radius:12px;padding:15px;margin-bottom:15px;box-shadow:0 2px 5px rgba(0,0,0,0.1);}
-input,select,button{padding:8px;font-size:14px;border:1px solid #ccc;border-radius:6px;}
-button{background:#007bff;color:white;font-weight:bold;border:none;margin-top:5px;cursor:pointer;}
-button:hover{background:#0056b3;}
-button:disabled{background:#777 !important;cursor:not-allowed !important;}
-table{width:100%;border-collapse:collapse;margin-top:10px;}
-th,td{border:1px solid #ddd;padding:6px;text-align:center;font-size:14px;}
-th{background:#007bff;color:white;}
-.reset-btn{background:#dc3545;margin-top:10px;}
-.reset-btn:hover{background:#a81e2e;}
-.print-btn{background:#28a745;margin-top:10px;}
-.print-btn:hover{background:#1f7f33;}
-input.score{width:50px;}
-@media (max-width:600px){
-  h3{font-size:18px;}
-  table, th, td{font-size:12px;}
-  input.score{width:40px;}
-}
+:root{--forest:#0A3B28;--leaf:#17895A;--mint:#E3F3E9;--paper:#FBFDFB;--gold:#F2B632;--ink:#10211A;--muted:#51655B;--line:#CFE3D6;--head:"Bricolage Grotesque","Trebuchet MS",sans-serif;--body:"DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--body);color:var(--ink);background:var(--paper);line-height:1.55;font-size:16px}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:6px}
+[hidden]{display:none!important}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+header{padding:16px 0}
+header .wrap,.bar{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.bar{padding:16px 0}
+.brand{font-family:var(--head);font-weight:800;font-size:1.35rem;color:var(--forest);text-decoration:none;display:flex;align-items:center;gap:9px;cursor:pointer}
+.brand i{width:24px;height:24px;border-radius:50%;background:var(--gold);box-shadow:inset 0 0 0 5px var(--forest)}
+nav a{margin-left:20px;text-decoration:none;font-weight:500;color:var(--muted)}
+nav a:hover{color:var(--forest)}
+.btn{display:inline-block;padding:13px 24px;border-radius:999px;border:2px solid var(--forest);background:var(--forest);color:#fff;cursor:pointer;font:700 .95rem var(--body);text-decoration:none;transition:transform .15s,background .15s}
+.btn:hover{background:var(--leaf);border-color:var(--leaf);transform:translateY(-1px)}
+.btn.ghost{background:none;color:var(--forest)}
+.btn.ghost:hover{background:var(--mint)}
+.btn.sm{padding:6px 14px;font-size:.85rem}
+.btn.red{background:#B3261E;border-color:#B3261E}
+h1,h2,h3{font-family:var(--head);color:var(--forest);line-height:1.1}
+h1{font-weight:800;font-size:clamp(2.3rem,5.4vw,3.7rem);letter-spacing:-.02em}
+h2{font-weight:800;font-size:clamp(1.6rem,3.4vw,2.3rem);margin-bottom:8px}
+h3{font-size:1.2rem;margin-bottom:6px}
+.muted,.sub{color:var(--muted)}
+.hero{padding:30px 0 64px}
+.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center}
+.lead{margin:20px 0 28px;font-size:1.15rem;color:var(--muted);max-width:30em}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.note{margin-top:16px;font-size:.92rem;color:var(--muted)}
+.demo{background:var(--forest);border-radius:24px;padding:18px 20px;color:#fff;max-width:400px;justify-self:center;width:100%}
+.demo p{font-size:.85rem;color:var(--gold);font-weight:700;margin-bottom:6px}
+.dr{display:flex;align-items:center;gap:12px;padding:11px 4px;border-bottom:1px solid rgba(255,255,255,.14)}
+.dr:last-child{border:0}
+.dr b{width:22px;color:var(--gold)}
+.dr span{flex:1;font-weight:700}
+.dr small{display:block;color:#9FD8B8;font-weight:400;font-size:.78rem}
+.dr em{font-style:normal;font-weight:800;font-size:1.25rem}
+section{padding:64px 0}
+.steps,.feat{margin-top:34px;display:grid;grid-template-columns:repeat(3,1fr);gap:24px;list-style:none;counter-reset:s}
+.steps li{counter-increment:s;padding-top:16px;border-top:3px solid var(--forest)}
+.steps li:before{content:"Step " counter(s);display:block;font-weight:700;color:var(--leaf);margin-bottom:4px}
+.steps p{color:var(--muted)}
+.band{background:var(--forest);color:#fff}
+.band h2{color:#fff}
+.feat h3{color:var(--gold)}
+.feat p{color:#CFE6DA}
+.final{text-align:center}
+.final .sub{margin:10px auto 26px;max-width:32em}
+footer{padding:26px 0 38px;border-top:1px solid var(--line);color:var(--muted);font-size:.92rem}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+/* app */
+#app{padding-bottom:50px}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;margin:14px 0}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.sp{justify-content:space-between}
+input,select{padding:9px 12px;border:1.5px solid var(--line);border-radius:10px;font:inherit;background:#fff;max-width:100%}
+.n{width:50px;text-align:center;padding:7px 4px}
+.tabs{display:flex;gap:6px;overflow-x:auto;margin:12px 0;padding-bottom:4px}
+.tab{padding:7px 16px;border-radius:999px;border:1.5px solid var(--line);background:#fff;cursor:pointer;white-space:nowrap;font-weight:500}
+.tab.on{background:var(--forest);color:#fff;border-color:var(--forest)}
+.sc{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:.92rem}
+th,td{padding:9px 7px;text-align:center;border-bottom:1px solid var(--line)}
+th{font-size:.78rem;color:var(--muted);font-weight:500}
+.l{text-align:left}
+td small,.pm small,.mt small{color:var(--muted)}
+.f{display:inline-block;width:20px;height:20px;line-height:20px;border-radius:5px;color:#fff;font-size:.7rem;font-weight:700;margin:0 1px}
+.W{background:var(--leaf)}.D{background:#8A9A92}.L{background:#C0392B}
+.mt{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--line)}
+.mt span{flex:1}
+.mt span:first-child{text-align:right}
+.pm{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+@media(max-width:820px){.hero .wrap,.steps,.feat{grid-template-columns:1fr}nav a{display:none}nav a.go{display:inline}}
 </style>
 </head>
 <body>
 
-<h3>⚽ Konami League Manager</h3>
+<div id="land">
+<header><div class="wrap">
+  <a class="brand" href="#top"><i></i>MyLigi</a>
+  <nav><a href="#how">How it works</a><a href="#features">Features</a><a class="go btn sm" href="#" onclick="enter();return false">Open app</a></nav>
+</div></header>
+<main id="top">
+  <div class="hero"><div class="wrap">
+    <div>
+      <h1>Run your eFootball league like a pro.</h1>
+      <p class="lead">Add your players and their teams, enter the scores, and MyLigi builds the fixtures, the table and the top scorers for you. No notebooks, no arguments about who is first.</p>
+      <div class="cta"><a class="btn" href="#" onclick="enter();return false">Create league</a><a class="btn ghost" href="#how">See how it works</a></div>
+      <p class="note">Free for friends' leagues. Your data stays on your device.</p>
+    </div>
+    <div class="demo" aria-label="Example league table that updates as results come in"><p>Live table</p><div id="demo"></div></div>
+  </div></div>
 
-<div style="text-align:right; margin-bottom:10px;">
-  <button onclick="showHowToUse()">📘 How To Use</button>
+  <section id="how"><div class="wrap">
+    <h2>From first kick to champion in three steps</h2>
+    <p class="sub">MyLigi follows how a league already works and keeps the record for you.</p>
+    <ol class="steps">
+      <li><h3>Create your league</h3><p>Name it, then choose home and away or single leg, and set the points for a win, draw and loss.</p></li>
+      <li><h3>Add players and teams</h3><p>Type a player name and a team like Real Madrid. Suggestions help as you type. Fixtures are generated in one tap.</p></li>
+      <li><h3>Enter the scores</h3><p>Type 2 and 1 and the table, form and stats update straight away.</p></li>
+    </ol>
+  </div></section>
+
+  <section class="band" id="features"><div class="wrap">
+    <h2>Everything a real league table has</h2>
+    <div class="feat">
+      <div><h3>Fair fixtures</h3><p>Everyone plays everyone, once or twice. Odd number of players? Each gets a rest week automatically.</p></div>
+      <div><h3>Standings and stats</h3><p>Points, goal difference, form, home and away tables, top scorers, best defense, clean sheets and head-to-head.</p></div>
+      <div><h3>Share and keep</h3><p>Save the table as an image for WhatsApp, archive each season and back up everything in one file.</p></div>
+    </div>
+  </div></section>
+
+  <section class="final"><div class="wrap">
+    <h2>Ready to kick off?</h2>
+    <p class="sub">Create your league, add your friends and play.</p>
+    <a class="btn" href="#" onclick="enter();return false">Create league</a>
+  </div></section>
+</main>
+<footer><div class="wrap"><span>MyLigi, the eFootball league record.</span><span>Not affiliated with Konami or eFootball.</span></div></footer>
 </div>
 
-created by kornel waliko
-
-<section>
-  <h3>Add Team</h3>
-  <input type="text" id="teamName" placeholder="Enter user name">
-  <button onclick="addTeam()">Add User</button>
-</section>
-
-<section>
-  <h3>Matches</h3>
-  <div style="overflow-x:auto;">
-    <table id="matchTable">
-      <thead>
-        <tr>
-          <th>No.</th>
-          <th>Home Team</th>
-          <th>Home Score</th>
-          <th>Away Team</th>
-          <th>Away Score</th>
-          <th>Submit</th>
-        </tr>
-      </thead>
-      <tbody id="matchBody"></tbody>
-    </table>
-  </div>
-</section>
-
-<section>
-  <h3>League Table</h3>
-  <div style="overflow-x:auto;">
-    <table id="leagueTable">
-      <thead>
-        <tr>
-          <th>No.</th><th>Team</th><th>P</th><th>W</th><th>D</th><th>L</th>
-          <th>GF</th><th>GA</th><th>GD</th><th>Pts</th>
-        </tr>
-      </thead>
-      <tbody id="tableBody"></tbody>
-    </table>
-  </div>
-</section>
-
-<section>
-  <h3>Match History</h3>
-  <div style="overflow-x:auto;">
-    <table id="historyTable">
-      <thead>
-        <tr>
-          <th>No.</th><th>Match</th><th>Score</th><th>Points</th><th>Date</th>
-        </tr>
-      </thead>
-      <tbody id="matchHistory"></tbody>
-    </table>
-  </div>
-  <button class="print-btn" onclick="downloadPDF()">📄 Download PDF</button>
-  <button class="reset-btn" onclick="resetLeague()">Reset League</button>
-</section>
+<div id="app" hidden><div class="wrap">
+  <div class="bar"><a class="brand" onclick="home()"><i></i>MyLigi</a><button class="btn ghost sm" onclick="home()">Home page</button></div>
+  <div id="main"></div>
+</div></div>
+<datalist id="tl"></datalist>
 
 <script>
-let teams = JSON.parse(localStorage.getItem('konamiTeams')) || {};
-let matches = JSON.parse(localStorage.getItem('konamiMatches')) || [];
-let leagueFinished = false;
+const K='myligi_v1';
+let db;try{db=JSON.parse(localStorage.getItem(K))}catch(e){}
+if(!db||!db.leagues)db={leagues:[]};
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(db))}catch(e){alert('Could not save. Export a backup.')}};
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid=()=>Math.random().toString(36).slice(2,9);
+let cur=null,tab='table',flt='all',fp='',h1='',h2='';
+const TEAMS='Real Madrid|Barcelona|Atletico Madrid|Man City|Man United|Liverpool|Arsenal|Chelsea|Tottenham|Newcastle|Bayern Munich|Dortmund|Leverkusen|PSG|Marseille|Juventus|AC Milan|Inter Milan|Napoli|Roma|Ajax|Porto|Benfica|Sporting CP|Celtic|Galatasaray|Al Nassr|Inter Miami|Brazil|Argentina|France|England|Germany|Spain|Portugal|Netherlands|Italy|Morocco|Nigeria|Kenya'.split('|');
+const lg=()=>db.leagues.find(l=>l.id===cur);
 
-function showHowToUse(){
-  alert(`HOW TO USE KONAMI LEAGUE MANAGER ⚽
+/* landing */
+const D=[['Kamau','Real Madrid',9],['Abdi','Barcelona',7],['Hassan','Man City',6],['Amina','PSG',4],['Yusuf','Liverpool',3]];
+function dem(){D.sort((a,b)=>b[2]-a[2]);$('#demo').innerHTML=D.map((r,i)=>`<div class="dr"><b>${i+1}</b><span>${r[0]}<small>${r[1]}</small></span><em>${r[2]}</em></div>`).join('')}
+dem();
+if(!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches))setInterval(()=>{if(D[0][2]>30)D.forEach((r,i)=>r[2]=9-i*2);D[Math.random()*D.length|0][2]+=3;dem()},2600);
+function enter(){$('#land').hidden=true;$('#app').hidden=false;scrollTo(0,0);R()}
+function home(){$('#app').hidden=true;$('#land').hidden=false;scrollTo(0,0)}
 
-1️⃣ Add Teams
-- Type user name
-- Click "Add User"
-- Matches between users are generated automatically
-
-2️⃣ Enter Scores
-- Fill both scores
-- Click Submit
-
-3️⃣ League Table
-- Updates automatically
-- 3 pts = Win
-- 1 pt = Draw
-- 0 pt = Loss
-
-4️⃣ End of League
-- Winner is shown
-
-5️⃣ Download PDF
-- Includes Winner, League Table, Match History
-
-6️⃣ Reset
-- Clears all data`);
-}
-
-// Save data
-function saveData(){
-  localStorage.setItem('konamiTeams', JSON.stringify(teams));
-  localStorage.setItem('konamiMatches', JSON.stringify(matches));
-}
-
-// Update temporary score
-function updateTempScore(index, type, value){
-  matches[index][type] = value === "" ? "" : parseInt(value);
-  saveData();
-}
-
-// Add team
-function addTeam(){
-  const name = document.getElementById('teamName').value.trim();
-  if(!name) return alert("Enter a team name");
-  if(teams[name]) return alert("Team already exists!");
-
-  teams[name] = {name, played:0, w:0, d:0, l:0, gf:0, ga:0, gd:0, points:0};
-  document.getElementById('teamName').value = '';
-
-  const teamNames = Object.keys(teams);
-  for(let i=0;i<teamNames.length;i++){
-    if(teamNames[i]===name) continue;
-    matches.push({home:name, away:teamNames[i], homeScore:'', awayScore:'', homePoints:0, awayPoints:0, date:''});
-    matches.push({home:teamNames[i], away:name, homeScore:'', awayScore:'', homePoints:0, awayPoints:0, date:''});
+/* logic */
+function gen(L){
+  const a0=L.players.map(p=>p.id);if(a0.length%2)a0.push(null);
+  const n=a0.length,rs=n-1,m=[];let a=a0.slice();
+  for(let r=0;r<rs;r++){
+    for(let i=0;i<n/2;i++){let h=a[i],b=a[n-1-i];
+      if(h&&b){if((r+i)%2){const t=h;h=b;b=t}m.push({id:uid(),md:r+1,h:h,a:b,hs:null,as:null})}}
+    a=[a[0],a[n-1],...a.slice(1,n-1)];
   }
-
-  saveData(); renderMatches(); renderTable();
+  if(L.mode==='double')m.slice().forEach(x=>m.push({id:uid(),md:x.md+rs,h:x.a,a:x.h,hs:null,as:null}));
+  L.matches=m;L.fixtured=true;
 }
-
-// Render matches
-function renderMatches(){
-  const body=document.getElementById('matchBody');
-  body.innerHTML='';
-  matches.forEach((m,i)=>{
-    body.innerHTML+=`
-    <tr>
-      <td>${i+1}</td>
-      <td>${m.home}</td>
-      <td><input type="number" class="score" min="0" id="homeScore${i}" value="${m.homeScore}" ${m.date!==''?'disabled':''} oninput="updateTempScore(${i}, 'homeScore', this.value)"></td>
-      <td>${m.away}</td>
-      <td><input type="number" class="score" min="0" id="awayScore${i}" value="${m.awayScore}" ${m.date!==''?'disabled':''} oninput="updateTempScore(${i}, 'awayScore', this.value)"></td>
-      <td><button onclick="submitMatch(${i})" ${m.date!==''?'disabled':''}>Submit</button></td>
-    </tr>`;
+function st(L,f){
+  const R={};L.players.forEach(p=>R[p.id]={p,P:0,W:0,D:0,L:0,GF:0,GA:0,CS:0,Pts:0,form:[]});
+  L.matches.forEach(m=>{if(m.hs==null)return;
+    [[m.h,m.hs,m.as,'home'],[m.a,m.as,m.hs,'away']].forEach(([id,g,c,s])=>{
+      if(f!=='all'&&f!==s)return;const r=R[id];if(!r)return;
+      r.P++;r.GF+=g;r.GA+=c;if(!c)r.CS++;
+      const o=g>c?'W':g<c?'L':'D';r[o]++;r.Pts+=L.pts[o==='W'?0:o==='D'?1:2];r.form.push(o);
+    });
   });
+  return Object.values(R).map(r=>(r.GD=r.GF-r.GA,r)).sort((a,b)=>b.Pts-a.Pts||b.GD-a.GD||b.GF-a.GF||a.p.name.localeCompare(b.p.name));
 }
+const tb=r=>r.length?`<table><tr><th>#</th><th class="l">Player</th><th>P</th><th>W</th><th>D</th><th>L</th><th>GF</th><th>GA</th><th>GD</th><th>Pts</th><th>Form</th></tr>${r.map((o,i)=>`<tr><td>${i+1}</td><td class="l"><b>${esc(o.p.name)}</b><br><small>${esc(o.p.team)}</small></td><td>${o.P}</td><td>${o.W}</td><td>${o.D}</td><td>${o.L}</td><td>${o.GF}</td><td>${o.GA}</td><td>${o.GD}</td><td><b>${o.Pts}</b></td><td>${o.form.slice(-5).map(f=>`<span class="f ${f}">${f}</span>`).join('')}</td></tr>`).join('')}</table>`:'<p>No players yet. Add them in the Players tab.</p>';
+const t2=(h,c,rows)=>`<div class="card sc"><h3>${h}</h3><table><tr><th>#</th><th class="l">Player</th>${c.map(x=>`<th>${x}</th>`).join('')}</tr>${rows.map((o,i)=>`<tr><td>${i+1}</td><td class="l"><b>${esc(o.p.name)}</b><br><small>${esc(o.p.team)}</small></td>${o.c.map(x=>`<td>${x}</td>`).join('')}</tr>`).join('')}</table></div>`;
 
-// Submit match
-function submitMatch(index){
-  const m = matches[index];
-  const homeScore = parseInt(m.homeScore);
-  const awayScore = parseInt(m.awayScore);
-  if(isNaN(homeScore)||isNaN(awayScore)) return alert("Fill both scores!");
-
-  const h = teams[m.home];
-  const a = teams[m.away];
-
-  h.played++; a.played++;
-  h.gf+=homeScore; h.ga+=awayScore;
-  a.gf+=awayScore; a.ga+=homeScore;
-  h.gd=h.gf-h.ga; a.gd=a.gf-a.ga;
-
-  let homePoints=0, awayPoints=0;
-  if(homeScore>awayScore){ h.w++; a.l++; h.points+=3; homePoints=3;}
-  else if(awayScore>homeScore){ a.w++; h.l++; a.points+=3; awayPoints=3;}
-  else{ h.d++; a.d++; h.points++; a.points++; homePoints=1; awayPoints=1;}
-
-  m.homePoints=homePoints; m.awayPoints=awayPoints;
-  m.date=new Date().toLocaleString();
-
-  saveData();
-  renderMatches(); renderTable(); renderHistory(); checkLeagueEnd();
-}
-
-// Render table
-function renderTable(){
-  const body=document.getElementById('tableBody');
-  const sorted=Object.values(teams).sort((a,b)=>{
-    if(b.points!==a.points) return b.points-a.points;
-    if(b.gd!==a.gd) return b.gd-a.gd;
-    return b.gf-a.gf;
-  });
-  body.innerHTML='';
-  sorted.forEach((t,i)=>{
-    body.innerHTML+=`<tr><td>${i+1}</td><td>${t.name}</td><td>${t.played}</td><td>${t.w}</td><td>${t.d}</td><td>${t.l}</td><td>${t.gf}</td><td>${t.ga}</td><td>${t.gd}</td><td>${t.points}</td></tr>`;
-  });
-}
-
-// Render match history
-function renderHistory(){
-  const body=document.getElementById('matchHistory');
-  body.innerHTML='';
-  matches.filter(m=>m.date!=='').forEach((m,i)=>{
-    body.innerHTML+=`<tr><td>${i+1}</td><td>${m.home} vs ${m.away}</td><td>${m.homeScore} - ${m.awayScore}</td><td>${m.homePoints}pt - ${m.awayPoints}pt</td><td>${m.date}</td></tr>`;
-  });
-}
-
-// Check league end
-function checkLeagueEnd(){
-  const totalTeams=Object.keys(teams).length;
-  if(totalTeams<2) return;
-  const expected=totalTeams*(totalTeams-1);
-  const played=matches.filter(m=>m.date!=='').length;
-  if(played<expected) return;
-  leagueFinished=true;
-
-  const maxPoints=Math.max(...Object.values(teams).map(t=>t.points));
-  const winners=Object.values(teams).filter(t=>t.points===maxPoints);
-  if(winners.length>1) alert("⚖️ Tie: "+winners.map(w=>w.name).join(", "));
-  else alert("🏆 Winner: "+winners[0].name);
-}
-
-// Reset league
-function resetLeague(){
-  if(confirm("Reset all data?")){
-    teams={}; matches=[]; leagueFinished=false;
-    saveData(); renderTable(); renderMatches(); renderHistory();
+/* views */
+const V={
+table:L=>`<div class="row">${['all','home','away'].map(f=>`<span class="tab ${flt===f?'on':''}" onclick="flt='${f}';R()">${f[0].toUpperCase()+f.slice(1)}</span>`).join('')}</div><div class="card sc">${tb(st(L,flt))}</div><div class="row"><button class="btn sm" onclick="shot()">Share as image</button><button class="btn ghost sm" onclick="endS()">End season</button></div>`,
+fix:L=>{
+  if(!L.fixtured)return '<div class="card">No fixtures yet. Add players, then generate fixtures in the Players tab.</div>';
+  const nm=id=>{const p=L.players.find(x=>x.id===id);return p?esc(p.name)+' <small>('+esc(p.team)+')</small>':'?'};
+  const ms=L.matches.filter(m=>!fp||m.h===fp||m.a===fp),mds=[...new Set(ms.map(m=>m.md))];
+  return `<select onchange="fp=this.value;R()"><option value="">All players</option>${L.players.map(p=>`<option value="${p.id}" ${fp===p.id?'selected':''}>${esc(p.name)}</option>`).join('')}</select>`+mds.map(d=>`<div class="card"><h3>Matchday ${d}</h3>${ms.filter(m=>m.md===d).map(m=>`<div class="mt"><span>${nm(m.h)}</span><input class="n" type="number" min="0" id="h${m.id}" value="${m.hs==null?'':m.hs}" onchange="sv('${m.id}')"> : <input class="n" type="number" min="0" id="a${m.id}" value="${m.as==null?'':m.as}" onchange="sv('${m.id}')"><span>${nm(m.a)}</span></div>`).join('')}</div>`).join('');
+},
+stats:L=>{
+  const r=st(L,'all').filter(o=>o.P),pl=L.matches.filter(m=>m.hs!=null);
+  if(!r.length)return '<div class="card">Stats appear after the first result is entered.</div>';
+  const nm=id=>{const p=L.players.find(x=>x.id===id);return p?p.name:'?'},s=m=>`${nm(m.h)} ${m.hs}-${m.as} ${nm(m.a)}`;
+  let big=null,hi=null;
+  pl.forEach(m=>{const d=Math.abs(m.hs-m.as),t=m.hs+m.as;if(!big||d>big.d)big={m,d};if(!hi||t>hi.t)hi={m,t}});
+  return t2('Top scorers (goals scored)',['Goals','P','Per match'],[...r].sort((a,b)=>b.GF-a.GF||a.P-b.P).map(o=>({p:o.p,c:[o.GF,o.P,(o.GF/o.P).toFixed(2)]})))
+   +t2('Best defense (goals conceded)',['Conceded','Clean sheets','Per match'],[...r].sort((a,b)=>a.GA/a.P-b.GA/b.P||b.CS-a.CS).map(o=>({p:o.p,c:[o.GA,o.CS,(o.GA/o.P).toFixed(2)]})))
+   +`<div class="card"><h3>Records</h3><p>Biggest win: ${s(big.m)}</p><p>Highest scoring match: ${s(hi.m)}</p></div>`;
+},
+h2h:L=>{
+  const o=id=>L.players.map(p=>`<option value="${p.id}" ${id===p.id?'selected':''}>${esc(p.name)}</option>`).join('');
+  let out='';
+  if(h1&&h2&&h1!==h2){
+    let w=0,d=0,l=0,g1=0,g2=0;const list=[];
+    L.matches.forEach(m=>{if(m.hs==null)return;let a,b;
+      if(m.h===h1&&m.a===h2){a=m.hs;b=m.as}else if(m.h===h2&&m.a===h1){a=m.as;b=m.hs}else return;
+      g1+=a;g2+=b;if(a>b)w++;else if(a<b)l++;else d++;list.push(`Matchday ${m.md}: ${a}-${b}`);
+    });
+    out=`<div class="card"><h3>Record</h3><p>Wins ${w}, draws ${d}, losses ${l}. Goals ${g1}-${g2}.</p><p class="muted">${list.join(', ')||'No games played between them yet.'}</p></div>`;
   }
+  return `<div class="row"><select onchange="h1=this.value;R()"><option value="">Player 1</option>${o(h1)}</select> vs <select onchange="h2=this.value;R()"><option value="">Player 2</option>${o(h2)}</select></div>`+out;
+},
+pl:L=>{
+  const n=L.players.length,tot=L.mode==='double'?n*(n-1):n*(n-1)/2;
+  return (L.fixtured?'':`<div class="card"><h3>Add player</h3><div class="row"><input id="pn" placeholder="Player name e.g. Kamau"><input id="pt" list="tl" placeholder="Team e.g. Real Madrid"><button class="btn" onclick="addP()">Add</button></div></div>`)
+  +`<div class="card"><h3>Players (${n})</h3>${n?L.players.map(p=>`<div class="pm"><span><b>${esc(p.name)}</b> <small>${esc(p.team)}</small></span>${L.fixtured?'':`<button class="btn red sm" onclick="rmP('${p.id}')">Remove</button>`}</div>`).join(''):'<p>No players yet.</p>'}</div>`
+  +(L.fixtured?'<button class="btn ghost sm" onclick="rstF()">Reset fixtures</button>':`<button class="btn" onclick="genF()">Generate fixtures (${tot} matches)</button>`);
+},
+arc:L=>L.archive.length?[...L.archive].reverse().map(a=>`<div class="card sc"><h3>${esc(a.season)}: champion ${esc(a.rows[0].p.name)} (${esc(a.rows[0].p.team)})</h3>${tb(a.rows)}</div>`).join(''):'<div class="card">No finished seasons yet. Use End season on the Table tab.</div>'
+};
+function lobby(){return `<h2>Your leagues</h2>
+<div class="card"><h3>Create a league</h3><div class="row"><input id="n" placeholder="League name e.g. Garissa Champions League"><input id="s" value="Season 1" aria-label="Season"><select id="m" aria-label="Format"><option value="double">Home and away</option><option value="single">Single leg (once)</option></select></div>
+<div class="row" style="margin-top:10px">Win <input id="pw" class="n" type="number" value="3"> Draw <input id="pd" class="n" type="number" value="1"> Loss <input id="pl" class="n" type="number" value="0"> <button class="btn" onclick="mk()">Create league</button></div></div>
+${db.leagues.map(l=>`<div class="card row sp"><div><b>${esc(l.name)}</b><br><small class="muted">${esc(l.season)}, ${l.players.length} players</small></div><div class="row"><button class="btn sm" onclick="cur='${l.id}';tab='table';fp='';R()">Open</button><button class="btn red sm" onclick="del('${l.id}')">Delete</button></div></div>`).join('')}
+<div class="card row"><button class="btn ghost sm" onclick="exp()">Export backup</button><label class="btn ghost sm">Import backup<input type="file" accept=".json" hidden onchange="imp(event)"></label></div>`}
+function league(L){
+  const T=[['table','Table'],['fix','Fixtures'],['stats','Stats'],['h2h','Head-to-head'],['pl','Players'],['arc','Archive']];
+  return `<div class="row sp"><div><h2>${esc(L.name)}</h2><p class="muted">${esc(L.season)}, ${L.mode==='double'?'home and away':'single leg'}, points ${L.pts.join('/')}</p></div><button class="btn ghost sm" onclick="cur=null;R()">All leagues</button></div><div class="tabs">${T.map(t=>`<span class="tab ${tab===t[0]?'on':''}" onclick="tab='${t[0]}';R()">${t[1]}</span>`).join('')}</div>${V[tab](L)}`;
+}
+function R(){
+  const s=new Set(TEAMS);db.leagues.forEach(l=>l.players.forEach(p=>s.add(p.team)));
+  $('#tl').innerHTML=[...s].map(t=>`<option value="${esc(t)}">`).join('');
+  const L=lg();$('#main').innerHTML=L?league(L):lobby();
 }
 
-// Download PDF with trophy image for winner
-function downloadPDF(){
-  const temp=document.createElement("div");
-  temp.style.width="800px"; temp.style.background="white"; temp.style.padding="20px";
-
-  // Winner/Tie info
-  if(leagueFinished){
-    const maxPoints=Math.max(...Object.values(teams).map(t=>t.points));
-    const winners=Object.values(teams).filter(t=>t.points===maxPoints);
-
-    const winnerBox=document.createElement("div");
-    winnerBox.style.textAlign="center";
-    winnerBox.style.marginBottom="25px";
-    winnerBox.style.fontSize="22px";
-    winnerBox.style.fontWeight="bold";
-
-    if(winners.length>1) winnerBox.textContent="⚖️ League Tie: "+winners.map(w=>w.name).join(", ");
-    else winnerBox.innerHTML="🏆 The League Champion is: "+winners[0].name+" 🏆";
-
-    temp.appendChild(winnerBox);
-  }
-
-  const h1=document.createElement("h3");
-  h1.textContent="League Table"; h1.style.textAlign="center";
-  temp.appendChild(h1); temp.appendChild(document.getElementById("leagueTable").cloneNode(true));
-
-  const space=document.createElement("div"); space.style.height="40px"; temp.appendChild(space);
-
-  const h2=document.createElement("h3");
-  h2.textContent="Match History"; h2.style.textAlign="center";
-  temp.appendChild(h2); temp.appendChild(document.getElementById("historyTable").cloneNode(true));
-
-  document.body.appendChild(temp);
-
-  html2canvas(temp,{scale:2}).then(c=>{
-    const img=c.toDataURL("image/png");
-    const pdf=new jspdf.jsPDF("p","pt","a4");
-    const width=pdf.internal.pageSize.getWidth();
-    const height=(c.height*width)/c.width;
-    pdf.addImage(img,"PNG",0,20,width,height);
-    pdf.save("Konami_League.pdf");
-    document.body.removeChild(temp);
-  });
+/* actions */
+function mk(){
+  const n=$('#n').value.trim();if(!n)return alert('Enter a league name.');
+  const g=i=>+$(i).value||0;
+  const L={id:uid(),name:n,season:$('#s').value.trim()||'Season 1',mode:$('#m').value,pts:[g('#pw'),g('#pd'),g('#pl')],players:[],matches:[],fixtured:false,archive:[]};
+  db.leagues.push(L);cur=L.id;tab='pl';save();R();
 }
-
-// Initial render
-renderMatches(); renderTable(); renderHistory();
+function del(id){if(confirm('Delete this league and all its data?')){db.leagues=db.leagues.filter(l=>l.id!==id);save();R()}}
+function addP(){
+  const n=$('#pn').value.trim(),t=$('#pt').value.trim();if(!n||!t)return alert('Enter the player name and the team.');
+  lg().players.push({id:uid(),name:n,team:t});save();R();$('#pn').focus();
+}
+function rmP(id){const L=lg();L.players=L.players.filter(p=>p.id!==id);save();R()}
+function genF(){
+  const L=lg(),n=L.players.length;if(n<2)return alert('Add at least 2 players first.');
+  const tot=L.mode==='double'?n*(n-1):n*(n-1)/2;
+  if(!confirm(`This creates ${tot} matches. Continue?`))return;
+  gen(L);tab='fix';save();R();
+}
+function rstF(){if(confirm('Clear all fixtures and results?')){const L=lg();L.matches=[];L.fixtured=false;save();R()}}
+function sv(id){
+  const m=lg().matches.find(x=>x.id===id),h=$('#h'+id).value,a=$('#a'+id).value;
+  if(h!==''&&a!==''){m.hs=Math.max(0,+h|0);m.as=Math.max(0,+a|0)}else{m.hs=null;m.as=null}
+  save();
+}
+function endS(){
+  const L=lg(),r=st(L,'all');
+  if(!L.matches.some(m=>m.hs!=null))return alert('Enter some results first.');
+  const nx=prompt('Next season name:','Season '+(L.archive.length+2));if(nx===null)return;
+  L.archive.push({season:L.season,rows:r.map(o=>({p:{name:o.p.name,team:o.p.team},P:o.P,W:o.W,D:o.D,L:o.L,GF:o.GF,GA:o.GA,GD:o.GD,Pts:o.Pts,form:o.form.slice(-5)}))});
+  L.season=nx.trim()||'Next season';L.matches=[];L.fixtured=false;tab='arc';save();R();
+}
+function shot(){
+  const L=lg(),r=st(L,'all'),c=document.createElement('canvas'),w=760;c.width=w;c.height=110+r.length*40;
+  const x=c.getContext('2d'),X=[24,64,400,450,500,550,610,690];
+  x.fillStyle='#0A3B28';x.fillRect(0,0,w,c.height);
+  x.fillStyle='#F2B632';x.font='bold 26px sans-serif';x.fillText('MyLigi: '+L.name+', '+L.season,24,42);
+  x.fillStyle='#9FD8B8';x.font='bold 14px sans-serif';['#','Player','P','W','D','L','GD','Pts'].forEach((t,i)=>x.fillText(t,X[i],82));
+  x.fillStyle='#fff';x.font='16px sans-serif';
+  r.forEach((o,i)=>[i+1,(o.p.name+' ('+o.p.team+')').slice(0,34),o.P,o.W,o.D,o.L,o.GD,o.Pts].forEach((t,j)=>x.fillText(String(t),X[j],114+i*40)));
+  const a=document.createElement('a');a.download='myligi-table.png';a.href=c.toDataURL('image/png');a.click();
+}
+function exp(){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(db)],{type:'application/json'}));a.download='myligi-backup.json';a.click()}
+function imp(e){
+  const f=e.target.files[0];if(!f)return;const r=new FileReader();
+  r.onload=()=>{try{const d=JSON.parse(r.result);if(!d.leagues)throw 0;if(confirm('Replace current data with this backup?')){db=d;cur=null;save();R()}}catch(x){alert('That file is not a valid MyLigi backup.')}};
+  r.readAsText(f);
+}
 </script>
-
 </body>
 </html>
