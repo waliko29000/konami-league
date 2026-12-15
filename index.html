@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>MyLigi: run your eFootball league like a pro</title>
 <meta name="description" content="Create an eFootball league, add players and teams, enter scores and watch the table, fixtures and top scorers update automatically.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -15,12 +15,10 @@ html{scroll-behavior:smooth}
 body{font-family:var(--body);color:var(--ink);background:var(--paper);line-height:1.55;font-size:16px}
 a{color:inherit}
 :focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:6px}
-[hidden]{display:none!important}
 .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
-header,.bar{position:sticky;top:0;z-index:30;background:rgba(243,248,244,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-header .wrap,.bar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-top:12px;padding-bottom:12px}
-.bar{padding:12px 0}
-.brand{font-family:var(--head);font-weight:800;font-size:1.35rem;color:var(--ink);text-decoration:none;display:flex;align-items:center;gap:9px;cursor:pointer}
+header{position:sticky;top:0;z-index:30;background:rgba(243,248,244,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-top:12px;padding-bottom:12px}
+.brand{font-family:var(--head);font-weight:800;font-size:1.35rem;color:var(--ink);text-decoration:none;display:flex;align-items:center;gap:9px}
 .brand i{width:24px;height:24px;border-radius:50%;background:var(--gold);box-shadow:inset 0 0 0 5px var(--leaf),0 0 14px rgba(var(--glow),.6)}
 nav.top{display:flex;align-items:center;gap:20px}
 nav.top a.l{text-decoration:none;color:var(--muted);font-weight:500}
@@ -29,12 +27,11 @@ nav.top a.l{text-decoration:none;color:var(--muted);font-weight:500}
 .btn.ghost{background:none;color:var(--leaf);box-shadow:none}
 .btn.ghost:hover{background:var(--mint)}
 .btn.sm{padding:6px 14px;font-size:.85rem}
-.btn.red{background:#B3261E;border-color:#B3261E;box-shadow:none}
 h1,h2,h3{font-family:var(--head);color:var(--ink);line-height:1.1}
 h1{font-weight:800;font-size:clamp(2.3rem,5.4vw,3.7rem);letter-spacing:-.02em}
 h2{font-weight:800;font-size:clamp(1.5rem,3.4vw,2.2rem);margin-bottom:8px}
 h3{font-size:1.15rem;margin-bottom:6px}
-.muted,.sub{color:var(--muted)}
+.sub{color:var(--muted)}
 .hero{padding:44px 0 70px;background:radial-gradient(55% 60% at 78% 35%,rgba(var(--glow),.16),transparent)}
 .hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center}
 .lead{margin:20px 0 28px;font-size:1.15rem;color:var(--muted);max-width:30em}
@@ -67,18 +64,18 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
 </head>
 <body>
 
-
 <header><div class="wrap">
   <a class="brand" href="#top"><i></i>MyLigi</a>
-  <nav class="top"><a class="l" href="#how">How it works</a><a class="l" href="#features">Features</a><a class="btn sm" href="app.html">Create league</a></nav>
+  <nav class="top"><a class="l" href="#how">How it works</a><a class="l" href="#features">Features</a><a class="btn sm" href="login.html">Log in</a></nav>
 </div></header>
+
 <main id="top">
   <div class="hero"><div class="wrap">
     <div>
       <h1>Run your eFootball league like a pro.</h1>
       <p class="lead">Add your players and their teams, enter the scores, and MyLigi builds the fixtures, the table and the top scorers for you. No notebooks, no arguments about who is first.</p>
-      <div class="cta"><a class="btn" href="app.html">Create league</a><a class="btn ghost" href="#how">See how it works</a></div>
-      <p class="note">Free for friends' leagues. Your data stays on your device.</p>
+      <div class="cta"><a class="btn" href="register.html">Create an account</a><a class="btn ghost" href="#how">See how it works</a></div>
+      <p class="note">Free for friends' leagues.</p>
     </div>
     <div class="dw" aria-label="Example league table that updates as results come in"><div class="demo"><p>Live table</p><div id="demo"></div></div></div>
   </div></div>
@@ -87,7 +84,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
     <h2>From first kick to champion in three steps</h2>
     <p class="sub">MyLigi follows how a league already works and keeps the record for you.</p>
     <ol class="steps">
-      <li><h3>Create your league</h3><p>Name it, choose home and away or single leg, and set the points for a win, draw and loss.</p></li>
+      <li><h3>Create your league</h3><p>Name it and choose home and away or single leg. Every league uses the standard 3-1-0 scoring.</p></li>
       <li><h3>Add players and teams</h3><p>Type a player name and a team like Real Madrid. Suggestions help as you type. Fixtures are generated in one tap.</p></li>
       <li><h3>Enter the scores</h3><p>Type 2 and 1 and the table, form and stats update straight away.</p></li>
     </ol>
@@ -104,8 +101,8 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
 
   <section class="final"><div class="wrap">
     <h2>Ready to kick off?</h2>
-    <p class="sub">Create your league, add your friends and play.</p>
-    <a class="btn" href="app.html">Create league</a>
+    <p class="sub">Create your account, add your friends and play.</p>
+    <a class="btn" href="register.html">Create an account</a>
   </div></section>
 </main>
 <footer><div class="wrap"><span>MyLigi, the eFootball league record.</span><span>Not affiliated with Konami or eFootball.</span></div></footer>
